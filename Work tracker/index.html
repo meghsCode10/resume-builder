@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DSA and MERN Stack Study Plan Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 100%;
+            overflow-x: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            font-size: 12px;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        .week-header {
+            background-color: #4472C4;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+        .day-header {
+            background-color: #5B9BD5;
+            color: white;
+        }
+        .dsa-row {
+            background-color: #E2EFDA;
+        }
+        .mern-row {
+            background-color: #DEEBF7;
+        }
+        .practice-row {
+            background-color: #FFF2CC;
+        }
+        .checkboxes {
+            padding: 5px 0;
+        }
+        input[type="checkbox"] {
+            margin-right: 5px;
+            transform: scale(1.2);
+        }
+        .completion {
+            width: 80px;
+        }
+        .topic {
+            width: 250px;
+        }
+        .time {
+            width: 100px;
+        }
+        .notes {
+            width: 200px;
+        }
+        textarea {
+            width: 100%;
+            height: 60px;
+            resize: vertical;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+        }
+        .progress-bar-container {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .progress-bar {
+            height: 20px;
+            background-color: #4CAF50;
+            border-radius: 5px;
+            width: 0%;
+            text-align: center;
+            line-height: 20px;
+            color: white;
+            transition: width 0.3s ease;
+        }
+        .summary {
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .reset-btn {
+            background-color: #f44336;
+        }
+        .reset-btn:hover {
+            background-color: #d32f2f;
+        }
+        .export-btn {
+            background-color: #2196F3;
+        }
+        .export-btn:hover {
+            background-color: #0b7dda;
+        }
+        .import-btn {
+            background-color: #FF9800;
+        }
+        .import-btn:hover {
+            background-color: #e68a00;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #333;
+            margin-top: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ddd;
+        }
+        .progress-section {
+            margin-bottom: 20px;
+        }
+        .progress-section h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .add-btn {
+            background-color: #4CAF50;
+        }
+        .add-btn:hover {
+            background-color: #45a049;
+        }
+        .delete-btn {
+            background-color: #f44336;
+        }
+        .delete-btn:hover {
+            background-color: #d32f2f;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 5px;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .form-actions button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .form-actions button[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .form-actions button.cancel {
+            background-color: #f44336;
+            color: white;
+        }
+        .form-actions button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>DSA and MERN Stack Study Plan Tracker</h1>
+    
+    <div class="controls">
+        <button id="resetBtn">Reset Progress</button>
+        <button id="exportBtn">Export Progress</button>
+        <button id="importBtn">Import Progress</button>
+        <button id="addItemBtn">Add New Item</button>
+        <button id="deleteItemBtn">Delete Item</button>
+        <button id="addWeekBtn">Add New Week</button>
+        <button id="deleteWeekBtn">Delete Week</button>
+        <button id="addDayBtn">Add New Day</button>
+        <button id="deleteDayBtn">Delete Day</button>
+    </div>
+    
+    <div class="summary">
+        <h2>Progress Summary</h2>
+        <div class="progress-section">
+            <h3>DSA Topics Completed: <span id="dsa-completed">0</span>/<span id="dsa-total">0</span></h3>
+            <div class="progress-bar-container">
+                <div id="dsa-progress" class="progress-bar" style="width: 0%">0%</div>
+            </div>
+        </div>
+        <div class="progress-section">
+            <h3>MERN Topics Completed: <span id="mern-completed">0</span>/<span id="mern-total">0</span></h3>
+            <div class="progress-bar-container">
+                <div id="mern-progress" class="progress-bar" style="width: 0%">0%</div>
+            </div>
+        </div>
+        <div class="progress-section">
+            <h3>Practice Sessions Completed: <span id="practice-completed">0</span>/<span id="practice-total">0</span></h3>
+            <div class="progress-bar-container">
+                <div id="practice-progress" class="progress-bar" style="width: 0%">0%</div>
+            </div>
+        </div>
+        <div class="progress-section">
+            <h3>Overall Progress: <span id="overall-completed">0</span>/<span id="overall-total">0</span></h3>
+            <div class="progress-bar-container">
+                <div id="overall-progress" class="progress-bar" style="width: 0%">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Week 1: Fundamentals</h2>
+        <table id="week1" class="week-table">
+            <tr class="week-header">
+                <th colspan="5">Week 1: Fundamentals</th>
+            </tr>
+            <tr>
+                <th>Day</th>
+                <th>Time</th>
+                <th class="topic">Topic</th>
+                <th class="completion">Completed</th>
+                <th class="notes">Notes</th>
+            </tr>
+            
+            <!-- Day 1 -->
+            <tr class="day-header">
+                <td colspan="5">Day 1 (Monday)</td>
+            </tr>
+            <tbody class="day-content" data-day="monday">
+            <tr class="dsa-row">
+                <td>1</td>
+                <td class="time">09:00-10:00</td>
+                <td class="topic">Introduction to DSA, Time & Space Complexity</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>1</td>
+                <td class="time">10:00-11:00</td>
+                <td>Arrays Basics</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>1</td>
+                <td class="time">11:00-12:00</td>
+                <td>Array Operations & Problem Solving</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>1</td>
+                <td class="time">13:00-14:30</td>
+                <td>HTML Basics</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>1</td>
+                <td class="time">14:30-16:00</td>
+                <td>CSS Fundamentals</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>1</td>
+                <td class="time">16:00-17:00</td>
+                <td>CSS Flexbox & Grid</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>1</td>
+                <td class="time">18:00-20:00</td>
+                <td>Array problems & HTML/CSS exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            </tbody>
+            
+            <!-- Day 2 -->
+            <tr class="day-header">
+                <td colspan="5">Day 2 (Tuesday)</td>
+            </tr>
+            <tbody class="day-content" data-day="tuesday">
+            <tr class="dsa-row">
+                <td>2</td>
+                <td class="time">09:00-10:30</td>
+                <td>Strings & String Manipulation</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>2</td>
+                <td class="time">10:30-12:00</td>
+                <td>String Problems & Algorithms</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>2</td>
+                <td class="time">13:00-14:30</td>
+                <td>JavaScript Basics</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>2</td>
+                <td class="time">14:30-16:00</td>
+                <td>JavaScript Variables, Data Types, Operators</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>2</td>
+                <td class="time">16:00-17:00</td>
+                <td>JavaScript Control Flow</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>2</td>
+                <td class="time">18:00-20:00</td>
+                <td>String problems & JavaScript exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            </tbody>
+            
+            <!-- Day 3 -->
+            <tr class="day-header">
+                <td colspan="5">Day 3 (Wednesday)</td>
+            </tr>
+            <tbody class="day-content" data-day="wednesday">
+            <tr class="dsa-row">
+                <td>3</td>
+                <td class="time">09:00-10:30</td>
+                <td>Linked Lists Basics</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>3</td>
+                <td class="time">10:30-12:00</td>
+                <td>Linked List Operations & Implementation</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>3</td>
+                <td class="time">13:00-14:30</td>
+                <td>JavaScript Functions</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>3</td>
+                <td class="time">14:30-16:00</td>
+                <td>JavaScript Objects & Arrays</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>3</td>
+                <td class="time">16:00-17:00</td>
+                <td>JavaScript DOM Manipulation</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>3</td>
+                <td class="time">18:00-20:00</td>
+                <td>Linked List problems & JavaScript DOM exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            </tbody>
+            
+            <!-- Day 4 -->
+            <tr class="day-header">
+                <td colspan="5">Day 4 (Thursday)</td>
+            </tr>
+            <tbody class="day-content" data-day="thursday">
+            <tr class="dsa-row">
+                <td>4</td>
+                <td class="time">09:00-10:30</td>
+                <td>Doubly Linked Lists</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>4</td>
+                <td class="time">10:30-12:00</td>
+                <td>Circular Linked Lists</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>4</td>
+                <td class="time">13:00-14:30</td>
+                <td>JavaScript Events</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>4</td>
+                <td class="time">14:30-16:00</td>
+                <td>JavaScript Async Basics (Callbacks)</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>4</td>
+                <td class="time">16:00-17:00</td>
+                <td>Error Handling in JavaScript</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>4</td>
+                <td class="time">18:00-20:00</td>
+                <td>Linked List problems & JavaScript event handling exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            </tbody>
+            
+            <!-- Day 5 -->
+            <tr class="day-header">
+                <td colspan="5">Day 5 (Friday)</td>
+            </tr>
+            <tbody class="day-content" data-day="friday">
+            <tr class="dsa-row">
+                <td>5</td>
+                <td class="time">09:00-10:30</td>
+                <td>Stack Data Structure</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>5</td>
+                <td class="time">10:30-12:00</td>
+                <td>Stack Implementation & Applications</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>5</td>
+                <td class="time">13:00-14:30</td>
+                <td>JavaScript Promises</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>5</td>
+                <td class="time">14:30-16:00</td>
+                <td>Async/Await</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>5</td>
+                <td class="time">16:00-17:00</td>
+                <td>Fetch API & HTTP Requests</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>5</td>
+                <td class="time">18:00-20:00</td>
+                <td>Stack problems & Async JavaScript exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            </tbody>
+            
+            <!-- Day 6 -->
+            <tr class="day-header">
+                <td colspan="5">Day 6 (Saturday)</td>
+            </tr>
+            <tbody class="day-content" data-day="saturday">
+            <tr class="dsa-row">
+                <td>6</td>
+                <td class="time">09:00-10:30</td>
+                <td>Queue Data Structure</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>6</td>
+                <td class="time">10:30-12:00</td>
+                <td>Queue Implementation & Applications</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>6</td>
+                <td class="time">13:00-15:00</td>
+                <td>JavaScript ES6 Features</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>6</td>
+                <td class="time">15:00-17:00</td>
+                <td>JavaScript Modules & Import/Export</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>6</td>
+                <td class="time">18:00-20:00</td>
+                <td>Queue problems & ES6 exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            </tbody>
+            
+            <!-- Day 7 -->
+            <tr class="day-header">
+                <td colspan="5">Day 7 (Sunday)</td>
+            </tr>
+            <tbody class="day-content" data-day="sunday">
+            <tr class="dsa-row">
+                <td>7</td>
+                <td class="time">09:00-10:30</td>
+                <td>Review DSA Week 1 Topics</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>7</td>
+                <td class="time">10:30-12:00</td>
+                <td>DSA Mock Test</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>7</td>
+                <td class="time">13:00-15:00</td>
+                <td>Review JavaScript Topics</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>7</td>
+                <td class="time">15:00-17:00</td>
+                <td>Build a Small JavaScript Project</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>7</td>
+                <td class="time">18:00-20:00</td>
+                <td>Reflect on Week 1 & prepare for Week 2</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            </tbody>
+        </table>
+        
+        <h2>Week 2: Intermediate Concepts</h2>
+        <table id="week2">
+            <tr class="week-header">
+                <th colspan="5">Week 2: Intermediate Concepts</th>
+            </tr>
+            <tr>
+                <th>Day</th>
+                <th>Time</th>
+                <th class="topic">Topic</th>
+                <th class="completion">Completed</th>
+                <th class="notes">Notes</th>
+            </tr>
+            
+            <!-- Day 8 -->
+            <tr class="day-header">
+                <td colspan="5">Day 8 (Monday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>8</td>
+                <td class="time">09:00-10:30</td>
+                <td>Recursion Basics</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>8</td>
+                <td class="time">10:30-12:00</td>
+                <td>Recursion Problems & Patterns</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>8</td>
+                <td class="time">13:00-14:30</td>
+                <td>Introduction to React</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>8</td>
+                <td class="time">14:30-16:00</td>
+                <td>React Setup & JSX</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>8</td>
+                <td class="time">16:00-17:00</td>
+                <td>React Components Basics</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>8</td>
+                <td class="time">18:00-20:00</td>
+                <td>Recursion problems & React component exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Continue with the pattern for remaining days of Week 2 -->
+            <!-- Day 9 -->
+            <tr class="day-header">
+                <td colspan="5">Day 9 (Tuesday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>9</td>
+                <td class="time">09:00-10:30</td>
+                <td>Sorting Algorithms I (Bubble, Selection, Insertion)</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>9</td>
+                <td class="time">10:30-12:00</td>
+                <td>Implementation & Analysis</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>9</td>
+                <td class="time">13:00-14:30</td>
+                <td>React Props</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>9</td>
+                <td class="time">14:30-16:00</td>
+                <td>React State</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>9</td>
+                <td class="time">16:00-17:00</td>
+                <td>State vs Props</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>9</td>
+                <td class="time">18:00-20:00</td>
+                <td>Sorting algorithm implementation & React state exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 10 -->
+            <tr class="day-header">
+                <td colspan="5">Day 10 (Wednesday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>10</td>
+                <td class="time">09:00-10:30</td>
+                <td>Sorting Algorithms II (Merge Sort)</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>10</td>
+                <td class="time">10:30-12:00</td>
+                <td>Implementation & Analysis</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>10</td>
+                <td class="time">13:00-14:30</td>
+                <td>React Hooks (useState, useEffect)</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>10</td>
+                <td class="time">14:30-16:00</td>
+                <td>React Event Handling</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>10</td>
+                <td class="time">16:00-17:00</td>
+                <td>Forms in React</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>10</td>
+                <td class="time">18:00-20:00</td>
+                <td>Merge sort implementation & React hooks exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 11 -->
+            <tr class="day-header">
+                <td colspan="5">Day 11 (Thursday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>11</td>
+                <td class="time">09:00-10:30</td>
+                <td>Sorting Algorithms III (Quick Sort)</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>11</td>
+                <td class="time">10:30-12:00</td>
+                <td>Implementation & Analysis</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>11</td>
+                <td class="time">13:00-14:30</td>
+                <td>React Conditional Rendering</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>11</td>
+                <td class="time">14:30-16:00</td>
+                <td>React Lists & Keys</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>11</td>
+                <td class="time">16:00-17:00</td>
+                <td>React Component Lifecycle</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>11</td>
+                <td class="time">18:00-20:00</td>
+                <td>Quick sort implementation & React list rendering exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 12 -->
+            <tr class="day-header">
+                <td colspan="5">Day 12 (Friday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>12</td>
+                <td class="time">09:00-10:30</td>
+                <td>Binary Search Algorithm</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>12</td>
+                <td class="time">10:30-12:00</td>
+                <td>Binary Search Problems</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>12</td>
+                <td class="time">13:00-14:30</td>
+                <td>React Context API</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>12</td>
+                <td class="time">14:30-16:00</td>
+                <td>Advanced React Hooks (useContext, useReducer)</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>12</td>
+                <td class="time">16:00-17:00</td>
+                <td>React Router</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>12</td>
+                <td class="time">18:00-20:00</td>
+                <td>Binary search problems & React router exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 13 -->
+            <tr class="day-header">
+                <td colspan="5">Day 13 (Saturday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>13</td>
+                <td class="time">09:00-10:30</td>
+                <td>Hash Tables Basics</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>13</td>
+                <td class="time">10:30-12:00</td>
+                <td>Hash Tables Implementation</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>13</td>
+                <td class="time">13:00-15:00</td>
+                <td>React Styling Approaches</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>13</td>
+                <td class="time">15:00-17:00</td>
+                <td>React with CSS Modules & Styled Components</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>13</td>
+                <td class="time">18:00-20:00</td>
+                <td>Hash table problems & React styling exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 14 -->
+            <tr class="day-header">
+                <td colspan="5">Day 14 (Sunday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>14</td>
+                <td class="time">09:00-10:30</td>
+                <td>Review DSA Week 2 Topics</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>14</td>
+                <td class="time">10:30-12:00</td>
+                <td>DSA Mock Test</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>14</td>
+                <td class="time">13:00-15:00</td>
+                <td>Review React Topics</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>14</td>
+                <td class="time">15:00-17:00</td>
+                <td>Build a Small React Project</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>14</td>
+                <td class="time">18:00-20:00</td>
+                <td>Reflect on Week 2 & prepare for Week 3</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+        </table>
+        
+        <h2>Week 3: Advanced Data Structures & Backend Development</h2>
+        <table id="week3">
+            <tr class="week-header">
+                <th colspan="5">Week 3: Advanced Data Structures & Backend Development</th>
+            </tr>
+            <tr>
+                <th>Day</th>
+                <th>Time</th>
+                <th class="topic">Topic</th>
+                <th class="completion">Completed</th>
+                <th class="notes">Notes</th>
+            </tr>
+            
+            <!-- Day 15 -->
+            <tr class="day-header">
+                <td colspan="5">Day 15 (Monday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>15</td>
+                <td class="time">09:00-10:30</td>
+                <td>Trees - Introduction & Binary Trees</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>15</td>
+                <td class="time">10:30-12:00</td>
+                <td>Binary Tree Traversals</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>15</td>
+                <td class="time">13:00-14:30</td>
+                <td>Introduction to Node.js</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>15</td>
+                <td class="time">14:30-16:00</td>
+                <td>Node.js Modules & File System</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>15</td>
+                <td class="time">16:00-17:00</td>
+                <td>NPM & Package Management</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>15</td>
+                <td class="time">18:00-20:00</td>
+                <td>Binary tree problems & Node.js exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 16 -->
+            <tr class="day-header">
+                <td colspan="5">Day 16 (Tuesday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>16</td>
+                <td class="time">09:00-10:30</td>
+                <td>Binary Search Trees</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>16</td>
+                <td class="time">10:30-12:00</td>
+                <td>BST Operations & Implementation</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>16</td>
+                <td class="time">13:00-14:30</td>
+                <td>Express.js Introduction</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>16</td>
+                <td class="time">14:30-16:00</td>
+                <td>Express Server Setup</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>16</td>
+                <td class="time">16:00-17:00</td>
+                <td>Routing in Express</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>16</td>
+                <td class="time">18:00-20:00</td>
+                <td>BST problems & Express routing exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 17 -->
+            <tr class="day-header">
+                <td colspan="5">Day 17 (Wednesday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>17</td>
+                <td class="time">09:00-10:30</td>
+                <td>Tree Balancing & AVL Trees</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>17</td>
+                <td class="time">10:30-12:00</td>
+                <td>Red-Black Trees</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>17</td>
+                <td class="time">13:00-14:30</td>
+                <td>Middleware in Express</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>17</td>
+                <td class="time">14:30-16:00</td>
+                <td>Error Handling in Express</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>17</td>
+                <td class="time">16:00-17:00</td>
+                <td>RESTful API Design</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>17</td>
+                <td class="time">18:00-20:00</td>
+                <td>Balanced tree problems & Express middleware exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 18 -->
+            <tr class="day-header">
+                <td colspan="5">Day 18 (Thursday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>18</td>
+                <td class="time">09:00-10:30</td>
+                <td>Heaps & Priority Queues</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>18</td>
+                <td class="time">10:30-12:00</td>
+                <td>Heap Operations & Implementation</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>18</td>
+                <td class="time">13:00-14:30</td>
+                <td>Introduction to MongoDB</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>18</td>
+                <td class="time">14:30-16:00</td>
+                <td>MongoDB Setup & Basic Operations</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>18</td>
+                <td class="time">16:00-17:00</td>
+                <td>MongoDB CRUD Operations</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>18</td>
+                <td class="time">18:00-20:00</td>
+                <td>Heap problems & MongoDB exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 19 -->
+            <tr class="day-header">
+                <td colspan="5">Day 19 (Friday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>19</td>
+                <td class="time">09:00-10:30</td>
+                <td>Graphs - Introduction & Representations</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>19</td>
+                <td class="time">10:30-12:00</td>
+                <td>Graph Traversals (BFS, DFS)</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>19</td>
+                <td class="time">13:00-14:30</td>
+                <td>Mongoose Introduction</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>19</td>
+                <td class="time">14:30-16:00</td>
+                <td>Mongoose Schema & Models</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>19</td>
+                <td class="time">16:00-17:00</td>
+                <td>Data Validation with Mongoose</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>19</td>
+                <td class="time">18:00-20:00</td>
+                <td>Graph traversal problems & Mongoose exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 20 -->
+            <tr class="day-header">
+                <td colspan="5">Day 20 (Saturday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>20</td>
+                <td class="time">09:00-10:30</td>
+                <td>Shortest Path Algorithms (Dijkstra's)</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>20</td>
+                <td class="time">10:30-12:00</td>
+                <td>Minimum Spanning Tree (Prim's, Kruskal's)</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>20</td>
+                <td class="time">13:00-15:00</td>
+                <td>Building RESTful APIs with Express & MongoDB</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>20</td>
+                <td class="time">15:00-17:00</td>
+                <td>API Testing with Postman</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>20</td>
+                <td class="time">18:00-20:00</td>
+                <td>Graph algorithm problems & API development exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 21 -->
+            <tr class="day-header">
+                <td colspan="5">Day 21 (Sunday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>21</td>
+                <td class="time">09:00-10:30</td>
+                <td>Review DSA Week 3 Topics</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>21</td>
+                <td class="time">10:30-12:00</td>
+                <td>DSA Mock Test</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>21</td>
+                <td class="time">13:00-15:00</td>
+                <td>Review Backend Topics</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>21</td>
+                <td class="time">15:00-17:00</td>
+                <td>Build a Small Backend Project</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>21</td>
+                <td class="time">18:00-20:00</td>
+                <td>Reflect on Week 3 & prepare for Week 4</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+        </table>
+        
+        <h2>Week 4: Advanced Algorithms & Full Stack Integration</h2>
+        <table id="week4">
+            <tr class="week-header">
+                <th colspan="5">Week 4: Advanced Algorithms & Full Stack Integration</th>
+            </tr>
+            <tr>
+                <th>Day</th>
+                <th>Time</th>
+                <th class="topic">Topic</th>
+                <th class="completion">Completed</th>
+                <th class="notes">Notes</th>
+            </tr>
+            
+            <!-- Day 22 -->
+            <tr class="day-header">
+                <td colspan="5">Day 22 (Monday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>22</td>
+                <td class="time">09:00-10:30</td>
+                <td>Dynamic Programming Introduction</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>22</td>
+                <td class="time">10:30-12:00</td>
+                <td>DP Problems - Memoization</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>22</td>
+                <td class="time">13:00-14:30</td>
+                <td>Authentication Basics</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>22</td>
+                <td class="time">14:30-16:00</td>
+                <td>JWT Implementation</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>22</td>
+                <td class="time">16:00-17:00</td>
+                <td>Authorization in Express</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>22</td>
+                <td class="time">18:00-20:00</td>
+                <td>DP problems & Authentication exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 23 -->
+            <tr class="day-header">
+                <td colspan="5">Day 23 (Tuesday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>23</td>
+                <td class="time">09:00-10:30</td>
+                <td>Dynamic Programming - Tabulation</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>23</td>
+                <td class="time">10:30-12:00</td>
+                <td>DP Classical Problems</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>23</td>
+                <td class="time">13:00-14:30</td>
+                <td>React Integration with Backend</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>23</td>
+                <td class="time">14:30-16:00</td>
+                <td>Axios for API Calls</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>23</td>
+                <td class="time">16:00-17:00</td>
+                <td>React Hooks for API Data</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>23</td>
+                <td class="time">18:00-20:00</td>
+                <td>DP problems & React-backend integration exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 24 -->
+            <tr class="day-header">
+                <td colspan="5">Day 24 (Wednesday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>24</td>
+                <td class="time">09:00-10:30</td>
+                <td>Greedy Algorithms</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>24</td>
+                <td class="time">10:30-12:00</td>
+                <td>Greedy Algorithm Problems</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>24</td>
+                <td class="time">13:00-14:30</td>
+                <td>State Management in React (Redux Setup)</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>24</td>
+                <td class="time">14:30-16:00</td>
+                <td>Redux Actions & Reducers</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>24</td>
+                <td class="time">16:00-17:00</td>
+                <td>Redux Middleware</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>24</td>
+                <td class="time">18:00-20:00</td>
+                <td>Greedy algorithm problems & Redux exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 25 -->
+            <tr class="day-header">
+                <td colspan="5">Day 25 (Thursday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>25</td>
+                <td class="time">09:00-10:30</td>
+                <td>String Algorithms (KMP, Rabin-Karp)</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>25</td>
+                <td class="time">10:30-12:00</td>
+                <td>Trie Data Structure</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>25</td>
+                <td class="time">13:00-14:30</td>
+                <td>Connecting Redux with React</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>25</td>
+                <td class="time">14:30-16:00</td>
+                <td>Redux Thunk for Async Actions</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>25</td>
+                <td class="time">16:00-17:00</td>
+                <td>Redux DevTools</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>25</td>
+                <td class="time">18:00-20:00</td>
+                <td>String algorithm problems & Redux-React integration exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 26 -->
+            <tr class="day-header">
+                <td colspan="5">Day 26 (Friday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>26</td>
+                <td class="time">09:00-10:30</td>
+                <td>Backtracking Algorithms</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>26</td>
+                <td class="time">10:30-12:00</td>
+                <td>Backtracking Problems</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>26</td>
+                <td class="time">13:00-14:30</td>
+                <td>File Uploads with Express</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>26</td>
+                <td class="time">14:30-16:00</td>
+                <td>Image Processing in Node.js</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>26</td>
+                <td class="time">16:00-17:00</td>
+                <td>Cloud Storage Integration</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>26</td>
+                <td class="time">18:00-20:00</td>
+                <td>Backtracking problems & File upload exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 27 -->
+            <tr class="day-header">
+                <td colspan="5">Day 27 (Saturday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>27</td>
+                <td class="time">09:00-10:30</td>
+                <td>Bit Manipulation</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>27</td>
+                <td class="time">10:30-12:00</td>
+                <td>Bit Manipulation Problems</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>27</td>
+                <td class="time">13:00-15:00</td>
+                <td>Deployment Preparation</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>27</td>
+                <td class="time">15:00-17:00</td>
+                <td>Environment Variables & Configuration</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>27</td>
+                <td class="time">18:00-20:00</td>
+                <td>Bit manipulation problems & Deployment configuration exercises</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            
+            <!-- Day 28 -->
+            <tr class="day-header">
+                <td colspan="5">Day 28 (Sunday)</td>
+            </tr>
+            <tr class="dsa-row">
+                <td>28</td>
+                <td class="time">09:00-10:30</td>
+                <td>Review DSA Week 4 Topics</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="dsa-row">
+                <td>28</td>
+                <td class="time">10:30-12:00</td>
+                <td>DSA Mock Test</td>
+                <td><input type="checkbox" class="dsa-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>28</td>
+                <td class="time">13:00-15:00</td>
+                <td>Review Full Stack Integration Topics</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="mern-row">
+                <td>28</td>
+                <td class="time">15:00-17:00</td>
+                <td>Build a Full Stack Mini-Project</td>
+                <td><input type="checkbox" class="mern-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+            <tr class="practice-row">
+                <td>28</td>
+                <td class="time">18:00-20:00</td>
+                <td>Reflect on Week 4 & prepare for future studies</td>
+                <td><input type="checkbox" class="practice-checkbox"></td>
+                <td><textarea placeholder="Your notes here..."></textarea></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div id="addItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Item</h2>
+            <form id="addItemForm">
+                <div class="form-group">
+                    <label for="weekSelect">Select Week:</label>
+                    <select id="weekSelect" required>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="daySelect">Select Day:</label>
+                    <select id="daySelect" required>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="time">Time:</label>
+                    <input type="text" id="time" required>
+                </div>
+                <div class="form-group">
+                    <label for="topic">Topic:</label>
+                    <input type="text" id="topic" required>
+                </div>
+                <div class="form-group">
+                    <label for="type">Type:</label>
+                    <select id="type" required>
+                        <option value="dsa">DSA</option>
+                        <option value="mern">MERN</option>
+                        <option value="practice">Practice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes:</label>
+                    <textarea id="notes"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Add Item</button>
+                    <button type="button" class="cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Item Modal -->
+    <div id="deleteItemModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Delete Item</h2>
+            <form id="deleteItemForm">
+                <div class="form-group">
+                    <label for="deleteWeekSelect">Select Week:</label>
+                    <select id="deleteWeekSelect" required>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="deleteItemSelect">Select Item to Delete:</label>
+                    <select id="deleteItemSelect" required>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Delete</button>
+                    <button type="button" class="cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Week Modal -->
+    <div id="addWeekModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Week</h2>
+            <form id="addWeekForm">
+                <div class="form-group">
+                    <label for="weekNumber">Week Number:</label>
+                    <input type="number" id="weekNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="weekTitle">Week Title:</label>
+                    <input type="text" id="weekTitle" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Add Week</button>
+                    <button type="button" class="cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Day Modal -->
+    <div id="addDayModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Day</h2>
+            <form id="addDayForm">
+                <div class="form-group">
+                    <label for="dayWeekSelect">Select Week:</label>
+                    <select id="dayWeekSelect" required>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="newDayName">Day Name:</label>
+                    <input type="text" id="newDayName" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Add Day</button>
+                    <button type="button" class="cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Week Modal -->
+    <div id="deleteWeekModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Delete Week</h2>
+            <form id="deleteWeekForm">
+                <div class="form-group">
+                    <label for="deleteWeekSelect">Select Week to Delete:</label>
+                    <select id="deleteWeekSelect" required>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Delete Week</button>
+                    <button type="button" class="cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Day Modal -->
+    <div id="deleteDayModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Delete Day</h2>
+            <form id="deleteDayForm">
+                <div class="form-group">
+                    <label for="deleteDayWeekSelect">Select Week:</label>
+                    <select id="deleteDayWeekSelect" required>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="deleteDaySelect">Select Day to Delete:</label>
+                    <select id="deleteDaySelect" required>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Delete Day</button>
+                    <button type="button" class="cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <title>Futuristic Portfolio Builder</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="/src/style.css" />
+
+  <!-- GSAP Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Main JS (deferred) -->
+  <script defer src="/src/app.js"></script>
+</head>
+<body class="light">
+  <!-- Theme Switcher (fixed at top-right) -->
+  <div class="theme-switcher">
+    <label for="themeSelect">🎨 Theme:</label>
+    <select id="themeSelect">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+      <option value="glass">Glass</option>
+      <option value="neon">Neon</option>
+    </select>
+  </div>
+
+  <main id="app">
+    <!-- ─────────────────────────────────────────────────────────────────────
+         Hero Section
+    ────────────────────────────────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="digital-grid"></div>
+      <h1 class="title">Build Your Portfolio</h1>
+      <p class="subtitle">Live preview • GSAP • 3D • Futuristic UI</p>
+      <button id="startBtn" class="btn">Create My Portfolio</button>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────────────
+         Form Section (initially hidden)
+    ────────────────────────────────────────────────────────────────────── -->
+    <section class="form hidden">
+      <form id="portfolioForm">
+        <!-- Name -->
+        <label for="nameInput">Name</label>
+        <input
+          type="text"
+          id="nameInput"
+          name="name"
+          placeholder="Your Full Name"
+          required
+        />
+
+        <!-- Email -->
+        <label for="emailInput">Email</label>
+        <input
+          type="email"
+          id="emailInput"
+          name="email"
+          placeholder="your.email@example.com"
+          required
+        />
+
+        <!-- About You -->
+        <label for="aboutInput">About You</label>
+        <textarea
+          id="aboutInput"
+          name="about"
+          placeholder="Write a brief introduction..."
+        ></textarea>
+
+        <!-- Skills -->
+        <label for="skillsInput">Skills</label>
+        <input
+          type="text"
+          id="skillsInput"
+          name="skills"
+          placeholder="e.g., HTML, CSS, JavaScript, React"
+        />
+
+        <!-- Projects -->
+        <label for="projectsInput">Projects</label>
+        <input
+          type="text"
+          id="projectsInput"
+          name="projects"
+          placeholder="e.g., Portfolio Builder, Chat App, E-Commerce"
+        />
+
+        <!-- Education -->
+        <label for="educationInput">Education</label>
+        <input
+          type="text"
+          id="educationInput"
+          name="education"
+          placeholder="e.g., B.Sc. in Computer Science, XYZ University"
+        />
+
+        <!-- Experience -->
+        <label for="experienceInput">Experience</label>
+        <textarea
+          id="experienceInput"
+          name="experience"
+          placeholder="Briefly describe your work/internship experience..."
+        ></textarea>
+
+        <!-- Certifications -->
+        <label for="certificationsInput">Certifications</label>
+        <input
+          type="text"
+          id="certificationsInput"
+          name="certifications"
+          placeholder="e.g., AWS Certified Solutions Architect"
+        />
+
+        <!-- Social Links -->
+        <label for="socialInput">Social Links</label>
+        <input
+          type="text"
+          id="socialInput"
+          name="social"
+          placeholder="e.g., https://github.com/username"
+        />
+
+        <button type="submit" class="submit">Generate Portfolio</button>
+      </form>
+    </section>
+
+    <!-- ─────────────────────────────────────────────────────────────────────
+         Preview Section (initially hidden)
+    ────────────────────────────────────────────────────────────────────── -->
+    <section id="preview" class="preview hidden">
+      <div class="card">
+        <!-- Card Header (Name, Email & About) -->
+        <header class="card-header">
+          <h2 id="previewName">Your Name</h2>
+          <p id="previewEmail">your.email@example.com</p>
+          <p id="previewAbout">
+            A short “About Me” description will appear here.
+          </p>
+        </header>
+
+        <!-- Card Content -->
+        <div class="card-content">
+          <!-- Skills Section -->
+          <div class="section">
+            <h3>Skills</h3>
+            <ul id="previewSkills"></ul>
+          </div>
+          <div class="divider"></div>
+
+          <!-- Projects Section -->
+          <div class="section">
+            <h3>Projects</h3>
+            <ul id="previewProjects"></ul>
+          </div>
+          <div class="divider"></div>
+
+          <!-- Education Section -->
+          <div class="section">
+            <h3>Education</h3>
+            <ul id="previewEducation"></ul>
+          </div>
+          <div class="divider"></div>
+
+          <!-- Experience Section -->
+          <div class="section">
+            <h3>Experience</h3>
+            <p id="previewExperience"></p>
+          </div>
+          <div class="divider"></div>
+
+          <!-- Certifications Section -->
+          <div class="section">
+            <h3>Certifications</h3>
+            <ul id="previewCertifications"></ul>
+          </div>
+          <div class="divider"></div>
+
+          <!-- Social Links Section -->
+          <div class="section social-links">
+            <h3>Social</h3>
+            <div id="previewSocial"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ******* DOWNLOAD BUTTON PLACEHOLDER ******* -->
+      <div class="download-container hidden">
+        <button class="download-pdf-btn">Download as PDF</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
